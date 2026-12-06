@@ -1,5 +1,5 @@
 // 환경변수 불러오기
-require('dotenv').config
+require('dotenv').config();
 
 // mysql 모듈 불러오기
 const mysql = require('mysql2/promise');
