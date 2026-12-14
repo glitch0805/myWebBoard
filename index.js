@@ -23,6 +23,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json()); // application/json 파싱
 app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencoded 파싱
 
+
+
 // 라우터 미들웨이 등록
 app.use('/users', require('./routes/userRoutes'));
 
