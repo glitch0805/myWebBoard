@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/theme.js"></script>
+</head>
+<body>
+    <h1>게시판</h1>
+
+   <p><%= name %>님, 환영합니다.</p>
+
+<form action="/board/list" method="get" class="search-form">
+
+    <input type="text" name="keyword"
+           value="<%= keyword %>"
+           placeholder="제목, 내용, 작성자 검색">
+
+    <select name="sort">
+        <option value="latest" <%= sort === 'latest' ? 'selected' : '' %>>최신순</option>
+        <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>오래된 순</option>
+        <option value="hit" <%= sort === 'hit' ? 'selected' : '' %>>조회수순</option>
+    </select>
+
+    <button type="submit">검색</button>
+    <a href="/board/list">초기화</a>
+
+</form>
+
+<p>전체 게시글: <%= total %>개</p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>번호</th>
+                <th>작성자</th>
+                <th>제목</th>
+                <th>작성일</th>
+                <th>조회수</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% if (rows.length === 0) { %>
+                <tr>
+                    <td colspan="5">등록된 게시글이 없습니다.</td>
+                </tr>
+            <% } %>
+
+            <% rows.forEach(function(row) { %>
+                <tr>
+                    <td><%= row.idx %></td>
+                    <td><%= row.userid %></td>
+                    <td>
+                         <a href="/board/view/<%= row.idx %>?page=<%= page %>&keyword=<%= encodeURIComponent(keyword) %>&sort=<%= sort %>">
+                             <%= row.title %>
+                             </a>
+                        </td>
+                    <td>
+                        <%= new Date(row.reg_date).toLocaleString('ko-KR') %>
+                    </td>
+                    <td><%= row.hit %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <p>
+        <% if (page > 1) { %>
+            <a href="/board/list?page=<%= page - 1 %>&keyword=<%= encodeURIComponent(keyword) %>&sort=<%= sort %>">[이전]</a>
+        <% } %>
+
+        <%= page %> / <%= totalPages %>
+
+        <% if (page < totalPages) { %>
+            <a href="/board/list?page=<%= page + 1 %>&keyword=<%= encodeURIComponent(keyword) %>&sort=<%= sort %>">[다음]</a>
+        <% } %>
+    </p>
+
+   <button onclick="location.href='/board/write'">글쓰기</button>
+
+<form action="/users/logout" method="post" style="display: inline;">
+    <button type="submit">로그아웃</button>
+</form>
+
+</body>
+</html>

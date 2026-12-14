@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글삭제</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/theme.js"></script>
+</head>
+<body>
+
+    <h1>글삭제</h1>
+
+    <p>정말 삭제하시겠습니까?</p>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>작성자</th>
+            <td><%= post.userid %></td>
+        </tr>
+        <tr>
+            <th>제목</th>
+            <td><%= post.title %></td>
+        </tr>
+    </table>
+
+    <p>삭제한 게시글은 복구할 수 없습니다.</p>
+
+    <form action="/board/delete/<%= post.idx %>" method="post">
+
+        <input type="hidden" name="page" value="<%= page %>">
+
+        <a href="/board/view/<%= post.idx %>?page=<%= page %>">
+            취소
+        </a>
+
+        <button type="submit">삭제</button>
+
+    </form>
+
+</body>
+</html>

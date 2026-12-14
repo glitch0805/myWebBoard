@@ -1,0 +1,231 @@
+/* CONNECT - Community Board */
+
+:root {
+    --primary: #2563eb;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--background);
+}
+
+body {
+    font-family: "Malgun Gothic", sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    max-width: 1100px;
+    width: calc(100% - 32px);
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    line-height: 1.7;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0 0 24px;
+    letter-spacing: -1px;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border: none;
+    border-collapse: collapse;
+    margin: 24px 0;
+}
+
+th, td {
+    padding: 16px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: var(--background);
+    color: var(--muted);
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+input, textarea, select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    max-width: 100%;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+input[readonly] {
+    background: var(--background);
+    color: var(--muted);
+}
+
+textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+}
+
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.danger-button {
+    background: #dc2626;
+}
+
+.danger-button:hover {
+    background: #b91c1c;
+}
+
+body.auth-page {
+    max-width: 480px;
+    margin: 100px auto;
+}
+
+@media (max-width: 768px) {
+    body {
+        margin: 16px auto;
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+/* 다크 모드 */
+html.dark {
+    --primary: #60a5fa;
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+}
+
+html.dark tr:hover {
+    background: #334155;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+html.dark button,
+html.dark input[type="submit"],
+html.dark input[type="reset"],
+html.dark input[type="button"] {
+    background: #2563eb;
+}
+
+html.dark .danger-button {
+    background: #dc2626;
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+/* 검색 및 정렬 */
+.search-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.search-form select {
+    cursor: pointer;
+}
+
+.search-form a {
+    padding: 10px;
+}
+
+@media (max-width: 600px) {
+    .search-form input {
+        width: 100%;
+        flex-basis: 100%;
+    }
+}
+.action-button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 4px 6px 4px 0;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.action-button:hover {
+    background: #1d4ed8;
+    text-decoration: none;
+}
+
+.action-button.danger {
+    background: #dc2626;
+}
+
+.action-button.danger:hover {
+    background: #b91c1c;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글수정</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/theme.js"></script>
+</head>
+<body>
+<h1>글수정</h1>
+
+<form action="/board/modify/<%= post.idx %>" method="post">
+
+    <input type="hidden" name="page" value="<%= page %>">
+
+    <table>
+        <tr>
+            <td>작성자</td>
+            <td>
+                <input type="text"
+                       value="<%= post.userid %>" readonly>
+            </td>
+        </tr>
+
+        <tr>
+            <td>제목</td>
+            <td>
+                <input type="text" name="title"
+                       value="<%= post.title %>"
+                       maxlength="256" required>
+            </td>
+        </tr>
+
+        <tr>
+            <td>내용</td>
+            <td>
+                <textarea name="content" rows="10"
+                          cols="40" required><%= post.content %></textarea>
+            </td>
+        </tr>
+    </table>
+
+    <a href="/board/view/<%= post.idx %>?page=<%= page %>">
+        취소
+    </a>
+
+    <button type="submit">수정</button>
+
+</form>
+</body>
+</html>
